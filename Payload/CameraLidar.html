@@ -716,6 +716,13 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
 journalctl<span class="w"> </span>-u<span class="w"> </span>hb50-payload<span class="w"> </span>-f
 </pre></div>
 </div>
+<p>The service is stopped and started with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>hb50-payload<span class="w">     </span><span class="c1"># until the next boot</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>hb50-payload
+sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>hb50-payload<span class="w">  </span><span class="c1"># do not start at boot</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>hb50-payload
+</pre></div>
+</div>
 <p>Newer versions are installed with the same <code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">install</span></code> command, which also restarts the service. The package is removed with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">remove</span> <span class="pre">hb50-payload</span></code>, or with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">purge</span> <span class="pre">hb50-payload</span></code> to delete the configuration files too.</p>
 </section>
 </section>

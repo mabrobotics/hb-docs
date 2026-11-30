@@ -55,6 +55,7 @@ Settings changed in the remote apply until `payload_node` restarts. To keep them
 The result of each command is shown in the status console.
 
 (rosbag-recording)=
+
 ## Rosbag recording
 
 `payload_node` can record a rosbag, started and stopped with the `/hb50/payload/rosbag/record` service (`std_srvs/srv/SetBool`) or the `REC` button of the `HB50 Remote` application. The rosbag is saved in MCAP format on the APC in `~/rosbags/payload_<date>_<time>` of the user the payload runs as, and contains the topics:
@@ -108,6 +109,7 @@ ros2 service call /hb50/payload/camera/enable std_srvs/srv/SetBool "{data: true}
 The response to enabling the lidar is sent when the first lidar data arrives, which can take a few seconds.
 
 (payload-configuration)=
+
 ## Configuration
 
 The payload is configured in the following files:
@@ -178,6 +180,7 @@ If the requested resolution is not supported by the camera, the closest supporte
 The network settings of the lidar are stored in `/etc/hb50/mid360.json`. By default, the lidar uses the address 10.11.0.169 and sends data to the APC (10.11.0.11). If the lidar does not send data within 10 s of being enabled, the driver is stopped and an error suggesting a check of the connection and the addresses in `mid360.json` is returned.
 
 (payload-installation)=
+
 ## Installation
 
 The payload software is installed on the APC from the `hb50-payload_<version>_arm64.deb` package supplied by MAB. The first start downloads the ROS 2 Docker image, so the APC needs internet access during installation. Copy the package to the APC and install it (see [Network](../Software/Networking.md) for the APC address):
@@ -193,6 +196,15 @@ The payload software runs as the `hb50-payload` systemd service. It starts right
 ```bash
 systemctl status hb50-payload
 journalctl -u hb50-payload -f
+```
+
+The service is stopped and started with:
+
+```bash
+sudo systemctl stop hb50-payload     # until the next boot
+sudo systemctl start hb50-payload
+sudo systemctl disable hb50-payload  # do not start at boot
+sudo systemctl enable hb50-payload
 ```
 
 Newer versions are installed with the same `apt install` command, which also restarts the service. The package is removed with `sudo apt remove hb50-payload`, or with `sudo apt purge hb50-payload` to delete the configuration files too.

@@ -16,13 +16,13 @@ Before operating the robot, read this manual carefully, especially the safety in
 ### Overview
 
 The robot is a four-legged mobile robotic platform designed for research, testing, inspection, and autonomous or remotely controlled operation. It is equipped with electric actuators, onboard computers, a battery power system, sensors, and communication interfaces.
-The robot can operate in several modes, including idle, standing, walking, teleoperation, and safety/recovery mode. Depending on the installed software and hardware configuration, the robot may support mapping, localization, or autonomous operation.
+The robot can lie idle, stand, walk with different gaits, and recover after a fall, including rolling over from its back. Depending on the installed software and hardware configuration, the robot may support mapping, localization, or autonomous operation.
 
 The main components of the robot are:
 
 - quadruped mechanical body,
-	- four articulated legs with electric actuators,
-	- two onboard computers (LPC and APC) — see [Platform](../Software/Platform.md) for roles and network addresses,
+  - four articulated legs with electric actuators,
+  - two onboard computers (LPC and APC) — see [Platform](../Software/Platform.md) for roles and network addresses,
 - battery system,
 - sensors,
 - communication interfaces,

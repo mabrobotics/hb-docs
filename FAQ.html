@@ -58,6 +58,8 @@
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'FAQ';</script>
     <link rel="icon" href="_static/logo32x32.png"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -402,6 +404,28 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-after-the-startup-robot-doesn-t-stand-up-straight">What if after the startup robot doesn’t stand up straight?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-know-when-a-control-command-has-finished">How do I know when a control command has finished?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-the-e-stop-do">What does the E-stop do?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access">Access</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-the-passwords-to-the-robot-computers-the-steam-deck-and-the-router">What are the passwords to the robot computers, the Steam Deck and the router?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-and-integration">Software and integration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-check-which-software-version-runs-on-my-robot">How do I check which software version runs on my robot?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-control-the-robot-without-the-steam-deck">How do I control the robot without the Steam Deck?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-change-the-robot-parameters">Can I change the robot parameters?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-run-my-own-controller-for-example-an-rl-policy">Can I run my own controller, for example an RL policy?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-joint-limits-should-my-controller-respect">Which joint limits should my controller respect?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-the-control-rates-and-the-command-latency">What are the control rates and the command latency?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ros-2-stalls-for-a-short-time-when-i-start-new-nodes-is-this-expected">ROS 2 stalls for a short time when I start new nodes. Is this expected?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#are-the-urdf-and-mujoco-models-identified-on-the-real-robot">Are the URDF and MuJoCo models identified on the real robot?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-foot-force-est-in-robotstate-contain">What does <code class="docutils literal notranslate"><span class="pre">foot_force_est</span></code> in <code class="docutils literal notranslate"><span class="pre">RobotState</span></code> contain?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#support">Support</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-should-i-send-when-reporting-a-problem">What should I send when reporting a problem?</a></li>
 </ul>
 </li>
 </ul>
@@ -425,8 +449,8 @@ document.write(`
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
-<p class="sd-card-text">The issue is caused by edge case behavior. While we are working on a fix, please follow this workaround:</p>
-<p class="sd-card-text">In the remote, click <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>, then use <a class="reference internal" href="GettingStarted/ControlConsole.html#user-interface"><span class="std std-ref">Command Switch</span></a> to get into the Power section, and:</p>
+<p class="sd-card-text">The issue is caused by edge case behavior and is fixed. Please contact the MAB Robotics team to get the fix.</p>
+<p class="sd-card-text">Until the fix is installed, follow this workaround. In the remote, click <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>, then use <a class="reference internal" href="GettingStarted/ControlConsole.html#user-interface"><span class="std std-ref">Command Switch</span></a> to get into the Power section, and:</p>
 <ul class="simple">
 <li><p class="sd-card-text">click <code class="docutils literal notranslate"><span class="pre">DISABLE</span> <span class="pre">BUS</span></code></p></li>
 <li><p class="sd-card-text">set up the robot in the starting <a class="reference internal" href="Physical/Overview.html#general-dimensions"><span class="std std-ref">position lying down</span></a>, like on the technical drawings</p></li>
@@ -434,7 +458,163 @@ document.write(`
 <li><p class="sd-card-text">click <code class="docutils literal notranslate"><span class="pre">HEALTH</span> <span class="pre">CHECK</span></code></p></li>
 </ul>
 <p class="sd-card-text">Then go back to the Control Section and follow the normal starting routine.</p>
-<p class="sd-card-text">If the error is still there, redo the procedure, but instead of laying the robot flat, rotate the problematic joint by 10 degrees in any direction.</p>
+<p class="sd-card-text">If the error is still there, redo the procedure, but instead of laying the robot flat, rotate the problematic joint by several dozen degrees in any direction. It may take a few tries. Once a position works, use it as the starting position.</p>
+</div>
+</details></section>
+<section id="how-do-i-know-when-a-control-command-has-finished">
+<h3>How do I know when a control command has finished?<a class="headerlink" href="#how-do-i-know-when-a-control-command-has-finished" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Commands on <code class="docutils literal notranslate"><span class="pre">/hb50/control_command</span></code> are sent on a topic, so there is no completion feedback. The result of each command (accepted or rejected) is reported on <code class="docutils literal notranslate"><span class="pre">/hb50/status</span></code>.</p>
+<p class="sd-card-text">Before sending the next command, wait about 2 s after <code class="docutils literal notranslate"><span class="pre">stand_up</span></code> and <code class="docutils literal notranslate"><span class="pre">idle</span></code>, and about 0.5 s after the other commands. Sending commands too quickly one after another can make the robot unstable.</p>
+</div>
+</details></section>
+<section id="what-does-the-e-stop-do">
+<h3>What does the E-stop do?<a class="headerlink" href="#what-does-the-e-stop-do" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The E-stop disconnects the leg bus from the power source in hardware, without depending on the software. The actuators lose power completely and the robot falls. Use it only in an emergency, and use <code class="docutils literal notranslate"><span class="pre">IDLE</span></code> in normal operation. See <a class="reference internal" href="Physical/Connectors.html#e-stop"><span class="std std-ref">E-stop</span></a>.</p>
+</div>
+</details></section>
+</section>
+<section id="access">
+<h2>Access<a class="headerlink" href="#access" title="Link to this heading">#</a></h2>
+<section id="what-are-the-passwords-to-the-robot-computers-the-steam-deck-and-the-router">
+<h3>What are the passwords to the robot computers, the Steam Deck and the router?<a class="headerlink" href="#what-are-the-passwords-to-the-robot-computers-the-steam-deck-and-the-router" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The passwords are shipped together with the robot. If you did not receive them, please contact the MAB Robotics team.</p>
+<p class="sd-card-text">The usernames, addresses and hostnames are listed in <a class="reference internal" href="Software/Networking.html"><span class="std std-doc">Networking</span></a>. You can change the passwords. This doesn’t affect the robot software, since the communication between the computers and the Steam Deck is handled by ROS 2.</p>
+</div>
+</details></section>
+</section>
+<section id="software-and-integration">
+<h2>Software and integration<a class="headerlink" href="#software-and-integration" title="Link to this heading">#</a></h2>
+<section id="how-do-i-check-which-software-version-runs-on-my-robot">
+<span id="faq-version"></span><h3>How do I check which software version runs on my robot?<a class="headerlink" href="#how-do-i-check-which-software-version-runs-on-my-robot" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">From any computer connected to the robot (v1.1.0 and newer), subscribe to the version topic:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--once<span class="w"> </span>/hb50/version_data/robot
+</pre></div>
+</div>
+<p class="sd-card-text">The message is published with transient local durability, so a subscriber started at any time receives it. The Steam Deck version is published on <code class="docutils literal notranslate"><span class="pre">/hb50/version_data/deck</span></code>. See <a class="reference internal" href="Software/Messages.html"><span class="std std-doc">VersionData</span></a>.</p>
+<p class="sd-card-text">On the robot itself:</p>
+<ul class="simple">
+<li><p class="sd-card-text">v1.3.0 and newer: <code class="docutils literal notranslate"><span class="pre">dpkg-query</span> <span class="pre">-W</span> <span class="pre">hb50-robot</span></code>, see <a class="reference internal" href="Software/Updating.html"><span class="std std-doc">Software Update</span></a>,</p></li>
+<li><p class="sd-card-text">v1.1.0 to v1.2.0: <code class="docutils literal notranslate"><span class="pre">cat</span> <span class="pre">/home/hb/install/hb50_commons/share/hb50_commons/VERSION</span></code>.</p></li>
+</ul>
+<p class="sd-card-text">If neither the topic nor the file exists, the robot runs a version older than 1.1.0. To update, see <a class="reference internal" href="Software/Updating.html#moving-from-v1-2"><span class="std std-ref">Moving from v1.2.0 or older</span></a>.</p>
+</div>
+</details></section>
+<section id="how-do-i-control-the-robot-without-the-steam-deck">
+<h3>How do I control the robot without the Steam Deck?<a class="headerlink" href="#how-do-i-control-the-robot-without-the-steam-deck" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Publish the same commands that the <code class="docutils literal notranslate"><span class="pre">HB50</span> <span class="pre">Remote</span></code> application sends:</p>
+<ul class="simple">
+<li><p class="sd-card-text">control commands (<code class="docutils literal notranslate"><span class="pre">enable</span></code>, <code class="docutils literal notranslate"><span class="pre">stand_up</span></code>, <code class="docutils literal notranslate"><span class="pre">walk</span></code>, <code class="docutils literal notranslate"><span class="pre">idle</span></code>, …) on <code class="docutils literal notranslate"><span class="pre">/hb50/control_command</span></code>, see <a class="reference internal" href="Software/Messages.html#control-command"><span class="std std-ref">Control command</span></a>,</p></li>
+<li><p class="sd-card-text">velocity commands on <code class="docutils literal notranslate"><span class="pre">/hb50/velocity_command</span></code>, see <a class="reference internal" href="Software/Messages.html#velocity-command"><span class="std std-ref">Velocity command</span></a>,</p></li>
+<li><p class="sd-card-text">power commands (<code class="docutils literal notranslate"><span class="pre">enable_leg_bus</span></code>, <code class="docutils literal notranslate"><span class="pre">disable_leg_bus</span></code>, <code class="docutils literal notranslate"><span class="pre">healthcheck</span></code>, <code class="docutils literal notranslate"><span class="pre">shutdown</span></code>, …) with the <code class="docutils literal notranslate"><span class="pre">/hb50/bridge_control</span></code> service, see <a class="reference internal" href="Software/Overview.html"><span class="std std-doc">Software Overview</span></a>.</p></li>
+</ul>
+<p class="sd-card-text">For example:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>topic<span class="w"> </span>pub<span class="w"> </span>--once<span class="w"> </span>/hb50/control_command<span class="w"> </span>std_msgs/msg/String<span class="w"> </span><span class="s2">&quot;{data: enable}&quot;</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="can-i-change-the-robot-parameters">
+<h3>Can I change the robot parameters?<a class="headerlink" href="#can-i-change-the-robot-parameters" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">All parameters are held by <code class="docutils literal notranslate"><span class="pre">config_node</span></code> and can be listed and changed with the standard ROS 2 tools:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>param<span class="w"> </span>list<span class="w"> </span>/hb50/config_node
+ros2<span class="w"> </span>param<span class="w"> </span><span class="nb">set</span><span class="w"> </span>/hb50/config_node<span class="w"> </span>&lt;name&gt;<span class="w"> </span>&lt;value&gt;
+</pre></div>
+</div>
+<p class="sd-card-text">Changes are lost on restart unless saved with the <code class="docutils literal notranslate"><span class="pre">/hb50/config_save</span></code> service. <code class="docutils literal notranslate"><span class="pre">/hb50/config_restore_default</span></code> restores the default configuration.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p class="sd-card-text">Be very careful when changing parameters, especially those used by the MPC and WBC. Wrong values can make the robot move rapidly and damage itself. Changes to the parameters are made at your own risk.</p>
+</div>
+</div>
+</details></section>
+<section id="can-i-run-my-own-controller-for-example-an-rl-policy">
+<h3>Can I run my own controller, for example an RL policy?<a class="headerlink" href="#can-i-run-my-own-controller-for-example-an-rl-policy" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Yes. See <a class="reference internal" href="Software/CustomControl.html"><span class="std std-doc">Custom Control</span></a> for where to run it (APC or LPC), the workflow, the command priority and the safety rules. Your node publishes <code class="docutils literal notranslate"><span class="pre">JointCommand</span></code> messages to <code class="docutils literal notranslate"><span class="pre">/hb50/joint_command</span></code> and can take over from the standing robot, without going back to the lying position.</p>
+<p class="sd-card-text">Running your own ROS 2 nodes and using the <code class="docutils literal notranslate"><span class="pre">hb50_commons</span></code> message definitions is allowed. Don’t modify the installed MAB packages, so that later updates install cleanly. Running a custom controller on the robot is at your own risk, so test it in simulation first.</p>
+</div>
+</details></section>
+<section id="which-joint-limits-should-my-controller-respect">
+<h3>Which joint limits should my controller respect?<a class="headerlink" href="#which-joint-limits-should-my-controller-respect" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Use the limits from the models in the <a class="reference external" href="https://github.com/mabrobotics/robot_models">robot_models</a> repository. They match the actuator limits.</p>
+<p class="sd-card-text">The actuators do not enforce position limits. <code class="docutils literal notranslate"><span class="pre">control_node</span></code> checks them only for its own commands, and <code class="docutils literal notranslate"><span class="pre">bridge_node</span></code> doesn’t check them at all, so a custom controller must clip its own position targets.</p>
+</div>
+</details></section>
+<section id="what-are-the-control-rates-and-the-command-latency">
+<h3>What are the control rates and the command latency?<a class="headerlink" href="#what-are-the-control-rates-and-the-command-latency" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ul class="simple">
+<li><p class="sd-card-text">The joint PD control runs on the actuators at 40 kHz, see the <a class="reference external" href="https://mabrobotics.github.io/MD80-x-CANdle-Documentation/MD/motion.html">MD documentation</a>.</p></li>
+<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">bridge_node</span></code> runs at about 500 Hz and sends the latest command to the actuators every cycle. A custom controller can publish at a lower rate, but should publish at a fixed rate.</p></li>
+<li><p class="sd-card-text">From publishing a <code class="docutils literal notranslate"><span class="pre">JointCommand</span></code> on the LPC to the actuators receiving it takes about 2–4 ms. From the APC, the internal network adds to this.</p></li>
+</ul>
+</div>
+</details></section>
+<section id="ros-2-stalls-for-a-short-time-when-i-start-new-nodes-is-this-expected">
+<h3>ROS 2 stalls for a short time when I start new nodes. Is this expected?<a class="headerlink" href="#ros-2-stalls-for-a-short-time-when-i-start-new-nodes-is-this-expected" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The robot uses the ROS 2 Jazzy default DDS (Fast DDS) without custom configuration. Short stalls while new nodes start are caused by DDS discovery. Start all your nodes before handing control to them.</p>
+</div>
+</details></section>
+<section id="are-the-urdf-and-mujoco-models-identified-on-the-real-robot">
+<h3>Are the URDF and MuJoCo models identified on the real robot?<a class="headerlink" href="#are-the-urdf-and-mujoco-models-identified-on-the-real-robot" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The models in <a class="reference external" href="https://github.com/mabrobotics/robot_models">robot_models</a> are based on CAD and then adjusted to match the real robot as closely as possible.</p>
+</div>
+</details></section>
+<section id="what-does-foot-force-est-in-robotstate-contain">
+<h3>What does <code class="docutils literal notranslate"><span class="pre">foot_force_est</span></code> in <code class="docutils literal notranslate"><span class="pre">RobotState</span></code> contain?<a class="headerlink" href="#what-does-foot-force-est-in-robotstate-contain" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The estimated ground reaction force of each foot in N, in the body frame. It is calculated from the measured joint torques and the leg Jacobian (<span class="math notranslate nohighlight">\(F = -J^{-T} \tau\)</span>). Near singular leg configurations it is set to zero.</p>
+<p class="sd-card-text">In software older than v1.3.0 the field held a foot acceleration term instead of a force. Update the robot to use it, see <a class="reference internal" href="Software/Updating.html"><span class="std std-doc">Software Update</span></a>.</p>
+</div>
+</details></section>
+</section>
+<section id="support">
+<h2>Support<a class="headerlink" href="#support" title="Link to this heading">#</a></h2>
+<section id="what-should-i-send-when-reporting-a-problem">
+<h3>What should I send when reporting a problem?<a class="headerlink" href="#what-should-i-send-when-reporting-a-problem" title="Link to this heading">#</a></h3>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Answer</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">To help us find the cause quickly, please include:</p>
+<ul class="simple">
+<li><p class="sd-card-text">the robot software version, see <a class="reference internal" href="#faq-version"><span class="std std-ref">How do I check which software version runs on my robot?</span></a>,</p></li>
+<li><p class="sd-card-text">the robot parameters: <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">param</span> <span class="pre">dump</span> <span class="pre">/hb50/config_node</span></code>,</p></li>
+<li><p class="sd-card-text">a description of what you did before the problem appeared, and a video if possible,</p></li>
+<li><p class="sd-card-text">the robot software log <code class="docutils literal notranslate"><span class="pre">~/.hb50.log</span></code> from the LPC, see <a class="reference internal" href="Software/Platform.html"><span class="std std-doc">Software Platform</span></a>.</p></li>
+</ul>
 </div>
 </details></section>
 </section>
@@ -497,6 +677,28 @@ document.write(`
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-started">Getting started</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-if-after-the-startup-robot-doesn-t-stand-up-straight">What if after the startup robot doesn’t stand up straight?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-know-when-a-control-command-has-finished">How do I know when a control command has finished?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-the-e-stop-do">What does the E-stop do?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#access">Access</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-the-passwords-to-the-robot-computers-the-steam-deck-and-the-router">What are the passwords to the robot computers, the Steam Deck and the router?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#software-and-integration">Software and integration</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-check-which-software-version-runs-on-my-robot">How do I check which software version runs on my robot?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-do-i-control-the-robot-without-the-steam-deck">How do I control the robot without the Steam Deck?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-change-the-robot-parameters">Can I change the robot parameters?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-run-my-own-controller-for-example-an-rl-policy">Can I run my own controller, for example an RL policy?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#which-joint-limits-should-my-controller-respect">Which joint limits should my controller respect?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-are-the-control-rates-and-the-command-latency">What are the control rates and the command latency?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ros-2-stalls-for-a-short-time-when-i-start-new-nodes-is-this-expected">ROS 2 stalls for a short time when I start new nodes. Is this expected?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#are-the-urdf-and-mujoco-models-identified-on-the-real-robot">Are the URDF and MuJoCo models identified on the real robot?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-does-foot-force-est-in-robotstate-contain">What does <code class="docutils literal notranslate"><span class="pre">foot_force_est</span></code> in <code class="docutils literal notranslate"><span class="pre">RobotState</span></code> contain?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#support">Support</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#what-should-i-send-when-reporting-a-problem">What should I send when reporting a problem?</a></li>
 </ul>
 </li>
 </ul>

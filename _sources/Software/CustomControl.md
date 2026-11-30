@@ -1,6 +1,15 @@
 # Custom Control
 
-A custom controller, for example a trained locomotion policy, commands the actuators directly by publishing `JointCommand` messages to `/hb50/joint_command`. It runs on the APC next to the standard robot software, which stays in charge of the robot before and after the custom controller: the `HB50 Remote` application and `control_node` energize the actuators, the custom controller takes over control by publishing its commands, and when it stops, `control_node` takes back control.
+A custom controller, for example a trained locomotion policy, commands the actuators directly by publishing `JointCommand` messages to `/hb50/joint_command`. The standard robot software stays in charge of the robot before and after the custom controller: the `HB50 Remote` application and `control_node` energize the actuators, the custom controller takes over control by publishing its commands, and when it stops, `control_node` takes back control.
+
+The custom controller can run on either onboard computer, see [Software Platform](Platform.md):
+
+- **APC** — recommended. It keeps the LPC free for the locomotion stack and provides the GPU. `bridge_node` runs on the LPC, so the commands go over the robot's internal Ethernet, which adds latency and jitter.
+- **LPC** — not recommended, see the warning below. The commands reach `bridge_node` without the network, but the controller shares the CPU with `bridge_node` and `control_node`.
+
+```{warning}
+Running a custom controller on the LPC is **NOT RECOMMENDED**. The LPC handles the low-level control and the communication with `bridge_node` and the drives, and extra load can disturb it.
+```
 
 ```{danger}
 A custom controller has full control over the actuators, without the safety checks of `control_node`. Follow the safety rules below before running it on the robot.
@@ -77,4 +86,4 @@ The `hb50-commons` package contains the robot's ROS 2 interfaces: the messages a
 
 The package is supplied by MAB together with the robot. To get it for another software version, contact the MAB team.
 
-Install the package version matching the robot software (`arm64` for the APC, `amd64` for a PC) with `sudo apt install ./hb50-commons_<version>_<arch>.deb`. `ROS_DOMAIN_ID` must match the robot settings, see [Software Update](Updating.md).
+Install the package version matching the robot software (`arm64` for the APC, `amd64` for the LPC or an external PC) with `sudo apt install ./hb50-commons_<version>_<arch>.deb`. `ROS_DOMAIN_ID` must match the robot settings, see [Software Update](Updating.md).
